@@ -13,8 +13,9 @@ export async function getAirTMRates() {
 
   const data = await response.json();
 
-  const usdcBuy = data.data["ves/usd"].addValue;
-  const usdcSell = data.data["ves/usd"].withdrawValue;
+  const key = Object.keys(data.data).find(k => k.toLowerCase() === "ves/usd");
+  const usdcBuy = data.data[key]?.addValue;
+  const usdcSell = data.data[key]?.withdrawValue;
 
   return {
     usdc: {
